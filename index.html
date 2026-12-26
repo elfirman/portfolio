@@ -1,485 +1,281 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin CMS — Portfolio</title>
+  <title>Portfolio — Photographer & Visual Storyteller</title>
+
+  <!-- Open Graph / Social Preview -->
+  <meta name="description" content="Selected works in photography, visual design, and documentary storytelling." />
+  <meta property="og:title" content="Portfolio — Photographer & Visual Storyteller" />
+  <meta property="og:description" content="Capturing quiet human moments and crafting visual narratives that linger." />
+  <meta property="og:type" content="website" />
+
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Inter', sans-serif; background-color: #0b0b0c; color: #ececec; }
     .font-editorial { font-family: 'Cormorant Garamond', serif; }
+    .fade-in { animation: fadeIn 0.45s ease-out forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
   </style>
 </head>
-<body class="min-h-screen py-10 px-4 flex justify-center items-start">
+<body class="antialiased selection:bg-white selection:text-black">
 
-  <div class="w-full max-w-3xl bg-[#141416] border border-white/10 p-6 md:p-8 rounded-sm">
-    <!-- Header -->
-    <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-6 border-b border-white/10 pb-5">
+  <!-- Navbar -->
+  <nav class="fixed top-0 w-full z-40 bg-[#0b0b0c]/85 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="#" id="nav-name" class="font-editorial text-2xl tracking-wide font-semibold">PORTFOLIO</a>
+      <div class="flex gap-6 text-xs uppercase tracking-widest text-neutral-400">
+        <a href="#works" class="hover:text-white transition">Works</a>
+        <a href="#about" class="hover:text-white transition">About</a>
+        <a href="#contact" class="hover:text-white transition">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="pt-36 pb-20 px-6 max-w-6xl mx-auto">
+    <p class="text-xs uppercase tracking-[0.25em] text-neutral-400 mb-4">Photographer • Visual Designer • Storyteller</p>
+    <h1 id="hero-tagline" class="font-editorial text-5xl md:text-7xl leading-[1.08] font-normal max-w-4xl">
+      Capturing quiet human moments and crafting visual narratives that linger.
+    </h1>
+  </header>
+
+  <!-- Filter & Works Grid -->
+  <main id="works" class="px-6 max-w-6xl mx-auto pb-28">
+    <div id="filter-bar" class="flex flex-wrap gap-5 mb-10 border-b border-white/10 pb-4 text-xs uppercase tracking-widest">
+      <button onclick="filterProjects('All')" class="filter-btn text-white border-b border-white pb-1">All</button>
+      <button onclick="filterProjects('Photography')" class="filter-btn text-neutral-500 hover:text-white pb-1 transition">Photography</button>
+      <button onclick="filterProjects('Visual Design')" class="filter-btn text-neutral-500 hover:text-white pb-1 transition">Visual Design</button>
+      <button onclick="filterProjects('Storytelling')" class="filter-btn text-neutral-500 hover:text-white pb-1 transition">Storytelling</button>
+    </div>
+
+    <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Skeleton Loader -->
+      <div class="animate-pulse"><div class="bg-neutral-900 aspect-[4/5] mb-4"></div><div class="h-5 bg-neutral-900 w-2/3 mb-2"></div><div class="h-3 bg-neutral-900 w-1/3"></div></div>
+      <div class="animate-pulse hidden md:block"><div class="bg-neutral-900 aspect-[4/5] mb-4"></div><div class="h-5 bg-neutral-900 w-2/3 mb-2"></div><div class="h-3 bg-neutral-900 w-1/3"></div></div>
+      <div class="animate-pulse hidden lg:block"><div class="bg-neutral-900 aspect-[4/5] mb-4"></div><div class="h-5 bg-neutral-900 w-2/3 mb-2"></div><div class="h-3 bg-neutral-900 w-1/3"></div></div>
+    </div>
+  </main>
+
+  <!-- About & Contact -->
+  <section id="about" class="border-t border-white/10 py-24 px-6">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
       <div>
-        <p class="text-[11px] uppercase tracking-[0.2em] text-neutral-500">CMS Studio</p>
-        <h1 class="font-editorial text-3xl">Portfolio Manager</h1>
+        <p class="text-xs uppercase tracking-[0.2em] text-neutral-500 mb-3">About</p>
+        <h2 class="font-editorial text-4xl mb-6">Behind the Lens & Canvas</h2>
+        <p id="about-bio" class="text-neutral-400 leading-relaxed font-light whitespace-pre-line">
+          Berfokus pada fotografi dokumenter, street portrait, dan desain visual yang mengutamakan narasi serta emosi.
+        </p>
       </div>
-      <div class="flex items-center gap-3">
-        <input type="password" id="global-pin" placeholder="PIN Admin"
-               class="w-32 bg-black/60 border border-white/15 px-3 py-1.5 text-xs focus:outline-none focus:border-white" />
-        <a href="index.html" class="text-xs uppercase tracking-widest text-neutral-400 hover:text-white">Lihat Web ↗</a>
+      <div id="contact" class="md:pl-12">
+        <p class="text-xs uppercase tracking-[0.2em] text-neutral-500 mb-3">Get in Touch</p>
+        <h3 class="font-editorial text-3xl mb-6">Available for collaborations & commissions.</h3>
+        <div class="space-y-2 text-sm text-neutral-300">
+          <p>Email: <a id="contact-email" href="mailto:hello@example.com" class="underline hover:text-white">hello@example.com</a></p>
+          <p>Instagram: <a id="contact-ig" href="#" target="_blank" class="underline hover:text-white">@username</a></p>
+          <p id="contact-loc" class="text-neutral-500 pt-2">Central Java, Indonesia</p>
+        </div>
       </div>
     </div>
+  </section>
 
-    <!-- Tab Navigasi -->
-    <div class="flex gap-6 border-b border-white/10 mb-8 text-xs uppercase tracking-widest">
-      <button onclick="switchTab('upload')" id="tab-upload" class="pb-3 border-b-2 border-white text-white">Upload Karya</button>
-      <button onclick="switchTab('manage')" id="tab-manage" class="pb-3 border-b-2 border-transparent text-neutral-500 hover:text-white transition">Kelola Karya</button>
-      <button onclick="switchTab('profile')" id="tab-profile" class="pb-3 border-b-2 border-transparent text-neutral-500 hover:text-white transition">Edit Profil</button>
-    </div>
-
-    <!-- Status Global -->
-    <p id="status-msg" class="text-xs mb-6 p-3 border hidden"></p>
-
-    <!-- TAB 1: UPLOAD KARYA -->
-    <section id="panel-upload">
-      <form id="upload-form" class="space-y-5">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="md:col-span-2">
-            <label class="block text-xs uppercase tracking-wider text-neutral-400 mb-2">Judul Karya / Proyek</label>
-            <input type="text" id="title" required placeholder="Contoh: Sunyi di Sudut Kota Lama"
-                   class="w-full bg-black/50 border border-white/15 px-3 py-2.5 text-sm focus:outline-none focus:border-white" />
-          </div>
-          <div>
-            <label class="block text-xs uppercase tracking-wider text-neutral-400 mb-2">Tahun</label>
-            <input type="text" id="year" value="2026" required
-                   class="w-full bg-black/50 border border-white/15 px-3 py-2.5 text-sm focus:outline-none focus:border-white" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs uppercase tracking-wider text-neutral-400 mb-2">Kategori</label>
-            <select id="category" class="w-full bg-black/50 border border-white/15 px-3 py-2.5 text-sm focus:outline-none focus:border-white">
-              <option value="Photography">Photography</option>
-              <option value="Visual Design">Visual Design</option>
-              <option value="Storytelling">Storytelling</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs uppercase tracking-wider text-neutral-400 mb-2">Meta (Gear / Role / Klien)</label>
-            <input type="text" id="meta" placeholder="Contoh: Sony A7 III • 50mm f/1.4"
-                   class="w-full bg-black/50 border border-white/15 px-3 py-2.5 text-sm focus:outline-none focus:border-white" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs uppercase tracking-wider text-neutral-400 mb-2">Link Video YouTube / Vimeo (Opsional)</label>
-          <input type="url" id="video-url" placeholder="https://youtu.be/..."
-                 class="w-full bg-black/50 border border-white/15 px-3 py-2.5 text-sm focus:outline-none focus:border-white" />
-        </div>
-
-        <div>
-          <label class="block text-xs uppercase tracking-wider text-neutral-400 mb-2">Cerita di Balik Karya</label>
-          <textarea id="story" rows="4" placeholder="Tulis narasi atau proses kreatif di balik proyek ini..."
-                    class="w-full bg-black/50 border border-white/15 px-3 py-2.5 text-sm focus:outline-none focus:border-white"></textarea>
-        </div>
-
-        <div>
-          <label class="block text-xs uppercase tracking-wider text-neutral-400 mb-2">Foto Sampul (Cover — Wajib)</label>
-          <input type="file" id="cover-file" accept="image/*" required
-                 class="w-full text-xs text-neutral-400 file:mr-4 file:py-2 file:px-4 file:border-0 file:bg-white file:text-black file:text-xs file:uppercase file:tracking-wider hover:file:bg-neutral-200 cursor-pointer" />
-        </div>
-
-        <div>
-          <label class="block text-xs uppercase tracking-wider text-neutral-400 mb-2">Foto Galeri Tambahan (Opsional)</label>
-          <input type="file" id="gallery-files" accept="image/*" multiple
-                 class="w-full text-xs text-neutral-400 file:mr-4 file:py-2 file:px-4 file:border-0 file:bg-white/10 file:text-white file:text-xs file:uppercase file:tracking-wider hover:file:bg-white/20 cursor-pointer" />
-        </div>
-
-        <button type="submit" id="submit-btn"
-                class="w-full bg-white text-black py-3 text-xs uppercase tracking-[0.2em] font-medium hover:bg-neutral-200 transition">
-          Publikasikan Karya
-        </button>
-      </form>
-    </section>
-
-    <!-- TAB 2: KELOLA, EDIT & HAPUS KARYA -->
-    <section id="panel-manage" class="hidden">
-      <div id="projects-list" class="space-y-3">
-        <p class="text-xs text-neutral-500">Memuat daftar karya...</p>
+  <!-- Story Modal (Lightbox + Video + Deep Link) -->
+  <div id="story-modal" class="fixed inset-0 z-50 hidden bg-black/95 overflow-y-auto">
+    <div class="max-w-4xl mx-auto px-6 py-12 relative">
+      <div class="fixed top-6 right-6 flex gap-2 z-50">
+        <button id="copy-link-btn" onclick="copyProjectLink()" class="bg-white/10 hover:bg-white/20 text-white px-4 py-2 text-xs uppercase tracking-widest backdrop-blur transition">Copy Link</button>
+        <button onclick="closeModal()" class="bg-white/10 hover:bg-white/20 text-white px-4 py-2 text-xs uppercase tracking-widest backdrop-blur transition">Close ✕</button>
       </div>
-    </section>
 
-    <!-- TAB 3: EDIT PROFIL -->
-    <section id="panel-profile" class="hidden">
-      <form id="profile-form" class="space-y-4">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs uppercase tracking-wider text-neutral-400 mb-2">Nama / Brand</label>
-            <input type="text" id="prof-name" class="w-full bg-black/50 border border-white/15 px-3 py-2.5 text-sm focus:outline-none focus:border-white" />
-          </div>
-          <div>
-            <label class="block text-xs uppercase tracking-wider text-neutral-400 mb-2">Lokasi</label>
-            <input type="text" id="prof-location" class="w-full bg-black/50 border border-white/15 px-3 py-2.5 text-sm focus:outline-none focus:border-white" />
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs uppercase tracking-wider text-neutral-400 mb-2">Tagline Hero</label>
-          <input type="text" id="prof-tagline" class="w-full bg-black/50 border border-white/15 px-3 py-2.5 text-sm focus:outline-none focus:border-white" />
-        </div>
-        <div>
-          <label class="block text-xs uppercase tracking-wider text-neutral-400 mb-2">Bio (About)</label>
-          <textarea id="prof-bio" rows="4" class="w-full bg-black/50 border border-white/15 px-3 py-2.5 text-sm focus:outline-none focus:border-white"></textarea>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs uppercase tracking-wider text-neutral-400 mb-2">Email</label>
-            <input type="email" id="prof-email" class="w-full bg-black/50 border border-white/15 px-3 py-2.5 text-sm focus:outline-none focus:border-white" />
-          </div>
-          <div>
-            <label class="block text-xs uppercase tracking-wider text-neutral-400 mb-2">Instagram (tanpa @)</label>
-            <input type="text" id="prof-instagram" class="w-full bg-black/50 border border-white/15 px-3 py-2.5 text-sm focus:outline-none focus:border-white" />
-          </div>
-        </div>
-        <button type="submit" id="save-profile-btn"
-                class="w-full bg-white text-black py-3 text-xs uppercase tracking-[0.2em] font-medium hover:bg-neutral-200 transition">
-          Simpan Perubahan Profil
-        </button>
-      </form>
-    </section>
-  </div>
+      <p id="modal-meta" class="text-xs uppercase tracking-[0.2em] text-neutral-400 mb-2 mt-8 md:mt-0"></p>
+      <h2 id="modal-title" class="font-editorial text-4xl md:text-5xl mb-6"></h2>
+      <p id="modal-story" class="text-neutral-300 font-light leading-relaxed mb-10 max-w-2xl whitespace-pre-line"></p>
 
-  <!-- MODAL EDIT KARYA -->
-  <div id="edit-modal" class="fixed inset-0 z-50 hidden bg-black/90 flex items-center justify-center p-4">
-    <div class="w-full max-w-xl bg-[#141416] border border-white/15 p-6 rounded-sm max-h-[90vh] overflow-y-auto">
-      <div class="flex justify-between items-center mb-5 border-b border-white/10 pb-3">
-        <h2 class="font-editorial text-2xl">Edit Karya</h2>
-        <button onclick="closeEditModal()" class="text-xs uppercase tracking-widest text-neutral-400 hover:text-white">Tutup ✕</button>
-      </div>
-      <form id="edit-form" class="space-y-4">
-        <input type="hidden" id="edit-id" />
-        <div class="grid grid-cols-3 gap-3">
-          <div class="col-span-2">
-            <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Judul</label>
-            <input type="text" id="edit-title" required class="w-full bg-black/50 border border-white/15 px-3 py-2 text-sm focus:outline-none focus:border-white" />
-          </div>
-          <div>
-            <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Tahun</label>
-            <input type="text" id="edit-year" required class="w-full bg-black/50 border border-white/15 px-3 py-2 text-sm focus:outline-none focus:border-white" />
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Kategori</label>
-            <select id="edit-category" class="w-full bg-black/50 border border-white/15 px-3 py-2 text-sm focus:outline-none focus:border-white">
-              <option value="Photography">Photography</option>
-              <option value="Visual Design">Visual Design</option>
-              <option value="Storytelling">Storytelling</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Meta</label>
-            <input type="text" id="edit-meta" class="w-full bg-black/50 border border-white/15 px-3 py-2 text-sm focus:outline-none focus:border-white" />
-          </div>
-        </div>
-        <div>
-          <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Link Video (YouTube / Vimeo)</label>
-          <input type="url" id="edit-video" class="w-full bg-black/50 border border-white/15 px-3 py-2 text-sm focus:outline-none focus:border-white" />
-        </div>
-        <div>
-          <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Cerita</label>
-          <textarea id="edit-story" rows="4" class="w-full bg-black/50 border border-white/15 px-3 py-2 text-sm focus:outline-none focus:border-white"></textarea>
-        </div>
-        <button type="submit" id="save-edit-btn" class="w-full bg-white text-black py-2.5 text-xs uppercase tracking-[0.2em] font-medium hover:bg-neutral-200 transition">
-          Simpan Perubahan
-        </button>
-      </form>
+      <!-- Video Embed Container -->
+      <div id="modal-video" class="mb-8 hidden"></div>
+
+      <!-- Gallery Images -->
+      <div id="modal-images" class="space-y-6"></div>
     </div>
   </div>
 
   <script>
+    // GANTI DENGAN URL WEB APP GOOGLE APPS SCRIPT KAMU
     const API_URL = "https://script.google.com/macros/s/AKfycbw0Pd6uaKi0EMS4lgwUElE2iSVwKJ-k_76g3932MODDG8aYYQ3dLbcKApQ_BCjMiUL7/exec";
-    let loadedProjects = [];
+    const CACHE_KEY = "portfolio_cache_v2";
 
-    const driveImg = (id) => {
+    let allProjects = [];
+    let activeCategory = "All";
+    let currentModalId = null;
+
+    const driveImg = (id, width = 1200) => {
       if (!id) return "";
       const clean = String(id).trim();
-      return clean.startsWith("http") ? clean : `https://lh3.googleusercontent.com/d/${clean}=w300`;
+      return clean.startsWith("http") ? clean : `https://lh3.googleusercontent.com/d/${clean}=w${width}`;
     };
 
-    function showStatus(msg, type = "info") {
-      const el = document.getElementById("status-msg");
-      el.classList.remove("hidden", "border-white/20", "text-neutral-300", "border-green-500/40", "text-green-400", "border-red-500/40", "text-red-400");
-      if (type === "success") el.classList.add("border-green-500/40", "text-green-400");
-      else if (type === "error") el.classList.add("border-red-500/40", "text-red-400");
-      else el.classList.add("border-white/20", "text-neutral-300");
-      el.textContent = msg;
+    // Konversi URL YouTube/Vimeo ke Embed URL
+    function getVideoEmbed(url) {
+      if (!url) return null;
+      const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}?rel=0`;
+      const vimeoMatch = url.match(/vimeo\.com\/(\d+)/);
+      if (vimeoMatch) return `https://player.vimeo.com/video/${vimeoMatch[1]}`;
+      return null;
     }
 
-    function getPin() {
-      const pin = document.getElementById("global-pin").value.trim();
-      if (!pin) {
-        showStatus("Masukkan PIN Admin terlebih dahulu di pojok kanan atas.", "error");
-        document.getElementById("global-pin").focus();
-        return null;
+    function applyData(data) {
+      renderProfile(data.profile || {});
+      allProjects = data.projects || [];
+      filterProjects(activeCategory);
+      checkDeepLink();
+    }
+
+    async function init() {
+      // 1. Tampilkan cache dulu agar instan
+      const cached = localStorage.getItem(CACHE_KEY);
+      if (cached) {
+        try { applyData(JSON.parse(cached)); } catch (e) {}
       }
-      return pin;
-    }
 
-    function switchTab(tab) {
-      ["upload", "manage", "profile"].forEach(t => {
-        document.getElementById(`panel-${t}`).classList.toggle("hidden", t !== tab);
-        const btn = document.getElementById(`tab-${t}`);
-        btn.className = t === tab
-          ? "pb-3 border-b-2 border-white text-white"
-          : "pb-3 border-b-2 border-transparent text-neutral-500 hover:text-white transition";
-      });
-      document.getElementById("status-msg").classList.add("hidden");
-    }
-
-    async function loadData() {
-      if (!API_URL || API_URL.includes("MASUKKAN_URL")) return;
-      try {
-        const res = await fetch(API_URL);
-        const data = await res.json();
-        loadedProjects = data.projects || [];
-        renderProjectList(loadedProjects);
-        fillProfileForm(data.profile || {});
-      } catch (err) {
-        console.error("Gagal memuat data:", err);
+      // 2. Fetch data terbaru dari Google Sheets
+      if (API_URL && !API_URL.includes("MASUKKAN_URL")) {
+        try {
+          const res = await fetch(API_URL);
+          const freshData = await res.json();
+          localStorage.setItem(CACHE_KEY, JSON.stringify(freshData));
+          applyData(freshData);
+        } catch (err) {
+          console.error("Gagal memuat API:", err);
+        }
       }
     }
 
-    function renderProjectList(projects) {
-      const container = document.getElementById("projects-list");
-      if (!projects.length) {
-        container.innerHTML = `<p class="text-xs text-neutral-500">Belum ada karya tersimpan.</p>`;
+    function renderProfile(p) {
+      if (p.name) {
+        document.getElementById("nav-name").textContent = p.name;
+        document.title = `${p.name} — Photographer & Visual Storyteller`;
+      }
+      if (p.tagline) document.getElementById("hero-tagline").textContent = p.tagline;
+      if (p.bio) document.getElementById("about-bio").textContent = p.bio;
+      if (p.email) {
+        const el = document.getElementById("contact-email");
+        el.textContent = p.email;
+        el.href = `mailto:${p.email}`;
+      }
+      if (p.instagram) {
+        const ig = document.getElementById("contact-ig");
+        const handle = p.instagram.replace("@", "");
+        ig.textContent = `@${handle}`;
+        ig.href = `https://instagram.com/${handle}`;
+      }
+      if (p.location) document.getElementById("contact-loc").textContent = p.location;
+    }
+
+    function renderProjects(list) {
+      const grid = document.getElementById("gallery-grid");
+      if (!list.length) {
+        grid.innerHTML = `<p class="text-neutral-500 text-sm">Belum ada karya di kategori ini.</p>`;
         return;
       }
-      container.innerHTML = projects.map(p => `
-        <div class="flex items-center justify-between gap-4 p-3 bg-black/40 border border-white/10">
-          <div class="flex items-center gap-4 min-w-0">
-            <img src="${driveImg(p.cover_id)}" class="w-14 h-14 object-cover bg-neutral-900 shrink-0" />
-            <div class="truncate">
-              <p class="font-editorial text-xl truncate">${p.title}</p>
-              <p class="text-[11px] uppercase tracking-wider text-neutral-500">${p.category || ''} • ${p.year || ''}</p>
-            </div>
+      grid.innerHTML = list.map(item => `
+        <article onclick="openModal('${item.id}')" class="group cursor-pointer fade-in">
+          <div class="overflow-hidden bg-neutral-900 aspect-[4/5] mb-4 relative">
+            <img src="${driveImg(item.cover_id, 900)}" alt="${item.title}" loading="lazy"
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-700 ease-out" />
+            ${item.video_url ? `<span class="absolute bottom-3 right-3 bg-black/70 backdrop-blur px-2.5 py-1 text-[10px] uppercase tracking-widest text-white">▶ Film</span>` : ''}
           </div>
-          <div class="flex gap-2 shrink-0">
-            <button onclick="openEditModal('${p.id}')"
-                    class="px-3 py-1.5 text-[11px] uppercase tracking-wider border border-white/25 text-neutral-200 hover:bg-white/10 transition">
-              Edit
-            </button>
-            <button onclick="deleteProject('${p.id}', '${String(p.title).replace(/'/g, "\\'")}')"
-                    class="px-3 py-1.5 text-[11px] uppercase tracking-wider border border-red-500/40 text-red-400 hover:bg-red-500/10 transition">
-              Hapus
-            </button>
+          <div class="flex justify-between items-baseline gap-2">
+            <h3 class="font-editorial text-2xl group-hover:text-neutral-300 transition">${item.title}</h3>
+            <span class="text-xs text-neutral-500 shrink-0">${item.year || ''}</span>
           </div>
-        </div>
+          <p class="text-xs uppercase tracking-widest text-neutral-500 mt-1">${item.category || ''}</p>
+        </article>
       `).join("");
     }
 
-    function fillProfileForm(p) {
-      document.getElementById("prof-name").value = p.name || "";
-      document.getElementById("prof-location").value = p.location || "";
-      document.getElementById("prof-tagline").value = p.tagline || "";
-      document.getElementById("prof-bio").value = p.bio || "";
-      document.getElementById("prof-email").value = p.email || "";
-      document.getElementById("prof-instagram").value = (p.instagram || "").replace("@", "");
+    function filterProjects(cat) {
+      activeCategory = cat;
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        const active = btn.textContent.trim() === cat;
+        btn.className = active
+          ? "filter-btn text-white border-b border-white pb-1"
+          : "filter-btn text-neutral-500 hover:text-white pb-1 transition";
+      });
+      const filtered = cat === "All" ? allProjects : allProjects.filter(p => p.category === cat);
+      renderProjects(filtered);
     }
 
-    function openEditModal(id) {
-      const p = loadedProjects.find(item => String(item.id) === String(id));
-      if (!p) return;
-      document.getElementById("edit-id").value = p.id;
-      document.getElementById("edit-title").value = p.title || "";
-      document.getElementById("edit-year").value = p.year || "";
-      document.getElementById("edit-category").value = p.category || "Photography";
-      document.getElementById("edit-meta").value = p.meta || "";
-      document.getElementById("edit-video").value = p.video_url || "";
-      document.getElementById("edit-story").value = p.story || "";
-      document.getElementById("edit-modal").classList.remove("hidden");
+    function openModal(projectId) {
+      const item = allProjects.find(p => String(p.id) === String(projectId));
+      if (!item) return;
+
+      currentModalId = item.id;
+      history.replaceState(null, "", `#${item.id}`);
+
+      document.getElementById("modal-meta").textContent = `${item.category || ''} • ${item.year || ''} ${item.meta ? '• ' + item.meta : ''}`;
+      document.getElementById("modal-title").textContent = item.title;
+      document.getElementById("modal-story").textContent = item.story || "";
+
+      // Video Embed
+      const videoBox = document.getElementById("modal-video");
+      const embedUrl = getVideoEmbed(item.video_url);
+      if (embedUrl) {
+        videoBox.innerHTML = `<div class="aspect-video w-full bg-black"><iframe src="${embedUrl}" class="w-full h-full" frameborder="0" allowfullscreen></iframe></div>`;
+        videoBox.classList.remove("hidden");
+      } else {
+        videoBox.innerHTML = "";
+        videoBox.classList.add("hidden");
+      }
+
+      // Images
+      const images = [item.cover_id];
+      if (item.gallery_ids) {
+        String(item.gallery_ids).split(",").forEach(id => { if (id.trim()) images.push(id.trim()); });
+      }
+
+      document.getElementById("modal-images").innerHTML = images.map(id => `
+        <img src="${driveImg(id, 1600)}" class="w-full rounded-sm bg-neutral-900" loading="lazy" />
+      `).join("");
+
+      const modal = document.getElementById("story-modal");
+      modal.classList.remove("hidden");
+      modal.scrollTop = 0;
+      document.body.style.overflow = "hidden";
     }
 
-    function closeEditModal() {
-      document.getElementById("edit-modal").classList.add("hidden");
+    function closeModal() {
+      document.getElementById("story-modal").classList.add("hidden");
+      document.getElementById("modal-video").innerHTML = ""; // Stop video playback
+      document.body.style.overflow = "auto";
+      currentModalId = null;
+      history.replaceState(null, "", window.location.pathname);
     }
 
-    function compressImage(file, maxWidth = 1800, quality = 0.85) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement("canvas");
-            let width = img.width, height = img.height;
-            if (width > maxWidth) {
-              height = Math.round((height * maxWidth) / width);
-              width = maxWidth;
-            }
-            canvas.width = width;
-            canvas.height = height;
-            canvas.getContext("2d").drawImage(img, 0, 0, width, height);
-            const dataUrl = canvas.toDataURL("image/jpeg", quality);
-            resolve({
-              name: file.name.replace(/\.[^/.]+$/, "") + ".jpg",
-              mimeType: "image/jpeg",
-              base64: dataUrl.split(",")[1]
-            });
-          };
-          img.onerror = reject;
-          img.src = e.target.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+    function copyProjectLink() {
+      const url = `${window.location.origin}${window.location.pathname}#${currentModalId}`;
+      navigator.clipboard.writeText(url).then(() => {
+        const btn = document.getElementById("copy-link-btn");
+        btn.textContent = "Copied ✓";
+        setTimeout(() => btn.textContent = "Copy Link", 1800);
       });
     }
 
-    // 1. Upload Karya
-    document.getElementById("upload-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const pin = getPin();
-      if (!pin) return;
-
-      const btn = document.getElementById("submit-btn");
-      btn.disabled = true;
-      btn.textContent = "Mengupload...";
-      showStatus("Mengompres gambar dan mengirim ke Google Drive...", "info");
-
-      try {
-        const cover = await compressImage(document.getElementById("cover-file").files[0]);
-        const gallery = [];
-        for (const f of Array.from(document.getElementById("gallery-files").files)) {
-          gallery.push(await compressImage(f));
-        }
-
-        const res = await fetch(API_URL, {
-          method: "POST",
-          body: JSON.stringify({
-            action: "add_project",
-            pin,
-            title: document.getElementById("title").value,
-            category: document.getElementById("category").value,
-            year: document.getElementById("year").value,
-            meta: document.getElementById("meta").value,
-            video_url: document.getElementById("video-url").value,
-            story: document.getElementById("story").value,
-            cover,
-            gallery
-          })
-        });
-        const result = await res.json();
-        if (result.status !== "success") throw new Error(result.message);
-
-        showStatus("Karya berhasil dipublikasikan!", "success");
-        document.getElementById("upload-form").reset();
-        loadData();
-      } catch (err) {
-        showStatus("Error: " + err.message, "error");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Publikasikan Karya";
-      }
-    });
-
-    // 2. Simpan Edit Karya
-    document.getElementById("edit-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const pin = getPin();
-      if (!pin) return;
-
-      const btn = document.getElementById("save-edit-btn");
-      btn.disabled = true;
-      btn.textContent = "Menyimpan...";
-
-      try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          body: JSON.stringify({
-            action: "edit_project",
-            pin,
-            id: document.getElementById("edit-id").value,
-            title: document.getElementById("edit-title").value,
-            year: document.getElementById("edit-year").value,
-            category: document.getElementById("edit-category").value,
-            meta: document.getElementById("edit-meta").value,
-            video_url: document.getElementById("edit-video").value,
-            story: document.getElementById("edit-story").value
-          })
-        });
-        const result = await res.json();
-        if (result.status !== "success") throw new Error(result.message);
-
-        closeEditModal();
-        showStatus("Perubahan karya berhasil disimpan!", "success");
-        loadData();
-      } catch (err) {
-        showStatus("Error: " + err.message, "error");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Simpan Perubahan";
-      }
-    });
-
-    // 3. Hapus Karya
-    async function deleteProject(id, title) {
-      const pin = getPin();
-      if (!pin) return;
-      if (!confirm(`Hapus karya "${title}"? Foto di Google Drive juga akan dipindahkan ke Trash.`)) return;
-
-      showStatus("Menghapus karya...", "info");
-      try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          body: JSON.stringify({ action: "delete_project", pin, id })
-        });
-        const result = await res.json();
-        if (result.status !== "success") throw new Error(result.message);
-
-        showStatus("Karya berhasil dihapus.", "success");
-        loadData();
-      } catch (err) {
-        showStatus("Error: " + err.message, "error");
+    function checkDeepLink() {
+      const hash = window.location.hash.replace("#", "");
+      if (hash && !["works", "about", "contact"].includes(hash)) {
+        openModal(hash);
       }
     }
 
-    // 4. Edit Profil
-    document.getElementById("profile-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const pin = getPin();
-      if (!pin) return;
-
-      const btn = document.getElementById("save-profile-btn");
-      btn.disabled = true;
-      btn.textContent = "Menyimpan...";
-      showStatus("Menyimpan perubahan profil...", "info");
-
-      try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          body: JSON.stringify({
-            action: "update_profile",
-            pin,
-            profile: {
-              name: document.getElementById("prof-name").value,
-              location: document.getElementById("prof-location").value,
-              tagline: document.getElementById("prof-tagline").value,
-              bio: document.getElementById("prof-bio").value,
-              email: document.getElementById("prof-email").value,
-              instagram: document.getElementById("prof-instagram").value
-            }
-          })
-        });
-        const result = await res.json();
-        if (result.status !== "success") throw new Error(result.message);
-
-        showStatus("Profil berhasil diperbarui!", "success");
-      } catch (err) {
-        showStatus("Error: " + err.message, "error");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Simpan Perubahan Profil";
-      }
+    // Tutup modal dengan tombol Esc
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && currentModalId) closeModal();
     });
 
-    loadData();
+    init();
   </script>
 </body>
 </html>
